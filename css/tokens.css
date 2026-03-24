@@ -1,0 +1,106 @@
+/* ══════════════════════════════════════════════════════════════
+   LAYLA DESIGN SYSTEM — CSS TOKENS
+   Debasish Padhiary Portfolio · 2025
+
+   Two variants:
+     Shafaq  [data-theme="dark"]  — default, midnight blue + gold
+     Fajar   [data-theme="light"] — pale frost blue + warm gold
+
+   Rule: always reference var(--token), never hardcode hex values.
+   Switching data-theme on <html> swaps every colour automatically.
+══════════════════════════════════════════════════════════════ */
+
+/* ── Shafaq · Dark (default) ─────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --crust:       #04060F;
+  --base:        #080C18;
+  --mantle:      #0C1122;
+  --surface0:    #101830;
+  --surface1:    #172240;
+  --surface2:    #1F2E52;
+  --overlay0:    #273A63;
+  --overlay1:    #334E82;
+  --overlay2:    #4060A0;
+  --text:        #DCE6F8;
+  --subtext1:    #8FA3CC;
+  --subtext0:    #4E6088;
+  --gold:        #F9A825;
+  --gold-text:   #FBC535;
+  --gold-dim:    #C4831A;
+  --gold-subtle: #241C07;
+  --error:       #F2394E;
+  --warning:     #F5A623;
+  --success:     #2ECC7A;
+  --info:        #3D9BE9;
+  --geo-line:    rgba(249, 168, 37, 0.12);
+  --geo-node:    rgba(249, 168, 37, 0.35);
+}
+
+/* ── Fajar · Light ───────────────────────────────────────── */
+[data-theme="light"] {
+  --crust:       #C2CFF0;
+  --base:        #F0F4FF;
+  --mantle:      #E8EEFF;
+  --surface0:    #DDE5FA;
+  --surface1:    #D0DAF5;
+  --surface2:    #C2CFF0;
+  --overlay0:    #A8BADE;
+  --overlay1:    #7A94C8;
+  --overlay2:    #4E6FAE;
+  --text:        #0C1530;
+  --subtext1:    #3A5080;
+  --subtext0:    #6B82B8;
+  --gold:        #F9A825;
+  --gold-text:   #C4831A;
+  --gold-dim:    #8A5A10;
+  --gold-subtle: #FDF0D0;
+  --error:       #C8182C;
+  --warning:     #A06000;
+  --success:     #0D7A40;
+  --info:        #1058A8;
+  --geo-line:    rgba(139, 90, 16, 0.15);
+  --geo-node:    rgba(139, 90, 16, 0.4);
+}
+
+/* btn-primary always needs dark text — gold bg is bright in both themes */
+[data-theme="light"] .btn-primary { color: #04060F; }
+
+/* ── Typography ──────────────────────────────────────────── */
+:root {
+  --font-display:   'Playfair Display', serif;
+  --font-body:      'Cabinet Grotesk', sans-serif;
+  --font-mono:      'MonoLisa', monospace;
+  --font-sig:       'Amsterdam Handwriting', cursive;
+}
+
+/* ── Spacing ─────────────────────────────────────────────── */
+:root {
+  --sp-xs:  4px;
+  --sp-sm:  8px;
+  --sp-md:  16px;
+  --sp-lg:  32px;
+  --sp-xl:  64px;
+  --sp-2xl: 128px;
+}
+
+/* ── Radii ───────────────────────────────────────────────── */
+:root {
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 32px;
+}
+
+/* ── Easing ──────────────────────────────────────────────── */
+:root {
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Nav heights ─────────────────────────────────────────── */
+:root {
+  --nav-h:    72px;
+  --nav-h-sm: 52px;
+}

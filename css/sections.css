@@ -1,0 +1,323 @@
+/* ══════════════════════════════════════════════════════════════
+   SECTIONS — v4
+   Hero, About (no dice), Work (irregular grid, hover expand),
+   Contact (all social links), Footer.
+   All fixed/absolute elements have pointer-events:none.
+   About and Work have explicit z-index to sit above hero orbs.
+══════════════════════════════════════════════════════════════ */
+
+/* ══ HERO ════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  padding: calc(var(--nav-h) + 72px) clamp(24px, 5vw, 80px) 80px;
+  gap: 60px;
+  overflow: hidden;
+}
+
+/* Orbs — pointer-events:none, z-index:0 so they never block content */
+.hero-orb {
+  position: absolute; border-radius: 50%; filter: blur(110px);
+  pointer-events: none; z-index: 0; will-change: transform;
+}
+.hero-orb-1 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(249,168,37,0.065) 0%, transparent 70%); top: -180px; right: -200px; }
+.hero-orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(61,155,233,0.055) 0%, transparent 70%); bottom: -100px; left: -100px; }
+
+/* Hero left copy — z-index:2 to sit above orbs */
+.hero-left { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--gold-dim); margin-bottom: 24px;
+  opacity: 0; transform: translateY(10px);
+  animation: heroReveal 0.8s var(--ease-out) 0.5s forwards;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold-dim); flex-shrink: 0; }
+
+.hero-tagline {
+  font-family: var(--font-display); font-size: clamp(38px, 5.5vw, 72px);
+  font-weight: 700; line-height: 1.07; letter-spacing: -0.025em; color: var(--text);
+  margin-bottom: 28px; opacity: 0; transform: translateY(18px);
+  animation: heroReveal 1s var(--ease-out) 0.7s forwards;
+}
+.hero-tagline em {
+  font-style: italic;
+  background: linear-gradient(135deg, #FBC535 0%, #F9A825 50%, #C4831A 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.hero-sub {
+  font-size: 15px; color: var(--subtext1); max-width: 460px; line-height: 1.85; margin-bottom: 44px;
+  opacity: 0; transform: translateY(14px);
+  animation: heroReveal 0.9s var(--ease-out) 0.9s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0; transform: translateY(14px);
+  animation: heroReveal 0.9s var(--ease-out) 1.1s forwards;
+}
+
+@keyframes heroReveal { to { opacity: 1; transform: translateY(0); } }
+
+/* Geo canvas — pointer-events:none so it never blocks interaction */
+.hero-right { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; }
+#hero-geo {
+  width: 100%; max-width: 520px; aspect-ratio: 1; display: block;
+  pointer-events: none; /* CRITICAL — never block mouse events */
+  opacity: 0; animation: heroReveal 1.2s var(--ease-out) 1.3s forwards;
+}
+
+/* ══ ABOUT SECTION ═══════════════════════════════════════════ */
+/* z-index:10 ensures it sits above hero orbs */
+.about-section { padding: var(--sp-2xl) 0; position: relative; z-index: 10; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+.about-bio { font-size: 15px; color: var(--subtext1); line-height: 1.9; }
+.about-bio p + p { margin-top: 20px; }
+.about-bio strong { color: var(--text); font-weight: 600; }
+
+/* Skill tags */
+.skills-strip { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--overlay0); }
+.skills-strip-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--subtext0); margin-bottom: 18px; }
+.skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.skill-tag {
+  padding: 6px 14px; border: 1px solid var(--surface2); border-radius: 100px;
+  font-size: 12px; color: var(--subtext1); background: var(--mantle); cursor: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+  user-select: none;
+}
+.skill-tag:hover { border-color: var(--gold-dim); color: var(--gold-text); background: var(--gold-subtle); box-shadow: inset 0 0 0 1px var(--gold-dim); }
+
+/* ══ WORK SECTION — IRREGULAR GRID ══════════════════════════ */
+/* z-index:10 to sit above hero orbs */
+.work-section { background: var(--crust); padding: var(--sp-2xl) 0; position: relative; z-index: 10; }
+
+/* Irregular grid:
+   Turbo spans full width (featured)
+   Auto Clash: 60% wide
+   DOTS: 40% wide
+   They sit side by side on row 2 */
+.work-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+/* ── Project card — collapsed state ──────────────────────── */
+.project-card {
+  position: relative;
+  background: var(--mantle);
+  border: 1px solid var(--overlay0);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  cursor: none;
+  /* 3D tilt — applied by effects.js mousemove */
+  transform-style: preserve-3d;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.5s var(--ease-out);
+}
+
+.project-card:hover { border-color: var(--overlay1); box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(249,168,37,0.07); }
+
+/* Gold sweep top border on hover */
+.project-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0; transition: opacity 0.35s ease; z-index: 2; pointer-events: none;
+}
+.project-card:hover::before { opacity: 1; }
+
+/* Turbo: full width across both columns */
+.project-card.featured { grid-column: 1 / -1; }
+
+/* Card link covers the card */
+.project-card-link { display: block; color: inherit; }
+
+/* Thumbnail */
+.project-thumb {
+  width: 100%; overflow: hidden; position: relative;
+  /* Height changes on hover — transition handled by max-height */
+  max-height: 280px;
+  transition: max-height 0.5s var(--ease-out);
+}
+.project-card.featured .project-thumb { max-height: 360px; }
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+.project-card:hover .project-thumb img { transform: scale(1.04); }
+
+.thumb-placeholder { width: 100%; height: 280px; display: flex; align-items: center; justify-content: center; }
+.project-card.featured .thumb-placeholder { height: 360px; }
+.thumb-placeholder span { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--subtext0); }
+
+/* ── Card header — always visible ───────────────────────── */
+.project-header {
+  padding: 20px 24px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.project-type { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dim); }
+
+.project-name {
+  font-family: var(--font-display); font-size: 22px; font-weight: 600;
+  color: var(--text); line-height: 1.2; padding: 0 24px 16px;
+}
+.project-card.featured .project-name { font-size: 28px; }
+
+/* ── Card body — hidden at rest, revealed on hover ───────── */
+/* Uses max-height trick for smooth expand animation */
+.project-body {
+  padding: 0 24px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s var(--ease-out), opacity 0.35s ease, padding 0.35s ease;
+}
+
+.project-card:hover .project-body {
+  max-height: 300px;
+  opacity: 1;
+  padding: 0 24px 24px;
+}
+
+.project-desc { font-size: 13px; color: var(--subtext1); line-height: 1.75; margin-bottom: 16px; }
+
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.project-tag  { padding: 3px 9px; background: var(--surface1); border: 1px solid var(--surface2); border-radius: 4px; font-size: 10px; color: var(--subtext0); font-family: var(--font-mono); letter-spacing: 0.05em; }
+
+/* View project link — appears in expanded body */
+.project-view-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 600; color: var(--gold-text);
+  transition: gap 0.2s var(--ease-spring);
+}
+.project-view-link:hover { gap: 12px; }
+.project-view-link svg { transition: transform 0.2s var(--ease-spring); }
+.project-view-link:hover svg { transform: translateX(3px); }
+
+/* ══ CONTACT SECTION ═════════════════════════════════════════ */
+.contact-section { padding: var(--sp-2xl) 0; text-align: center; position: relative; overflow: hidden; z-index: 10; }
+
+.contact-section::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); width: 700px; height: 700px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(249,168,37,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.contact-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+
+.contact-title { font-family: var(--font-display); font-size: clamp(30px, 5vw, 54px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--text); margin-bottom: 20px; }
+.contact-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, #FBC535 0%, #F9A825 50%, #C4831A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* Overflow visible so ? descender/tail isn't clipped */
+  display: inline-block;
+  padding-right: 0.06em;
+  padding-bottom: 0.05em;
+  /* Smooth glow transition */
+  transition: filter 0.3s ease;
+}
+
+/* Glow on hover — filter drop-shadow works on text with transparent fill */
+.contact-title:hover em {
+  filter: drop-shadow(0 0 12px rgba(249,168,37,0.55))
+          drop-shadow(0 0 24px rgba(249,168,37,0.25));
+}
+
+/* Fix: text stays visible when selected — override webkit-text-fill */
+.contact-title em::selection {
+  -webkit-text-fill-color: var(--gold-text);
+  background: var(--gold-subtle);
+}
+
+.contact-sub { font-size: 15px; color: var(--subtext1); margin-bottom: 32px; line-height: 1.8; }
+
+.contact-email {
+  display: inline-block; font-family: var(--font-mono); font-size: 14px;
+  color: var(--gold-text); letter-spacing: 0.05em; border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 3px; margin-bottom: 40px; transition: color 0.2s ease, border-color 0.2s ease;
+}
+.contact-email:hover { color: var(--gold); border-color: var(--gold); }
+
+/* Social links grid */
+.contact-links {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+}
+
+.contact-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border: 1px solid var(--overlay0);
+  border-radius: var(--r-sm); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--subtext1); font-weight: 600;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-spring);
+}
+.contact-link:hover { border-color: var(--overlay1); color: var(--text); background: var(--surface0); transform: translateY(-2px); }
+.contact-link svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* ══ FOOTER ══════════════════════════════════════════════════ */
+/* mt-auto pushes footer to bottom when body uses flex column   */
+.footer {
+  background: var(--crust); border-top: 1px solid var(--overlay0);
+  padding: 44px clamp(24px, 5vw, 80px) 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: end;
+  gap: 8px 32px;
+  position: relative; z-index: 10;
+  margin-top: auto; /* pushes to bottom in flex column layout */
+}
+/* Copyright text — lower left, two lines */
+.footer-copy {
+  font-family: var(--font-mono); font-size: 10px; color: var(--subtext0);
+  letter-spacing: 0.08em; line-height: 1.8;
+  grid-column: 1; grid-row: 1 / 3; align-self: end;
+}
+.footer-copy span { color: var(--gold-dim); }
+/* Nav links — upper right */
+.footer-links { display: flex; gap: 24px; grid-column: 2; grid-row: 1; }
+.footer-link { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--subtext0); font-weight: 500; transition: color 0.2s ease; }
+.footer-link:hover { color: var(--subtext1); }
+/* Layla credit — lower right */
+.footer-credit {
+  font-family: var(--font-mono); font-size: 9px; color: var(--subtext0);
+  letter-spacing: 0.12em; opacity: 0.5;
+  grid-column: 2; grid-row: 2; text-align: right;
+}
+
+/* ══ RESPONSIVE ══════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 60px; }
+  #hero-geo { max-width: 380px; margin: 0 auto; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .work-grid { grid-template-columns: 1fr; }
+  .project-card.featured { grid-column: 1; }
+}
+
+@media (max-width: 600px) {
+  .hero-tagline { font-size: clamp(32px, 9vw, 48px); }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { justify-content: center; }
+  .contact-links { flex-direction: column; align-items: center; }
+}
+
+/* ── Gradient text selection fix ────────────────────────────
+   -webkit-text-fill-color:transparent makes gradient text
+   invisible when selected. Override for all gradient em uses. */
+.hero-tagline em::selection,
+.section-title em::selection,
+.contact-title em::selection,
+.page-hero-title em::selection {
+  -webkit-text-fill-color: var(--gold-text);
+  background: var(--gold-subtle);
+}

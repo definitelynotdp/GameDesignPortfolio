@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Debasish Padhiary — Game Designer crafting systems, mechanics, and experiences."
+        />
+        <title>Debasish Padhiary — Game Designer</title>
+        <link rel="stylesheet" href="css/tokens.css" />
+        <link rel="stylesheet" href="css/base.css" />
+        <link rel="stylesheet" href="css/cursor.css" />
+        <link rel="stylesheet" href="css/nav.css" />
+        <link rel="stylesheet" href="css/sections.css" />
+        <!-- theme.js runs inline before body paint to set data-theme -->
+        <script src="js/theme.js"></script>
+        <!-- Apply saved theme before CSS renders to prevent flash -->
+        <script>
+            (function () {
+                var t = localStorage.getItem("layla-theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            })();
+        </script>
+    </head>
+    <body>
+        <!-- Custom cursor -->
+        <div class="cursor-dot" aria-hidden="true"></div>
+        <div class="cursor-ring" aria-hidden="true"></div>
+
+        <!-- ══ NAV ══════════════════════════════════════════════════ -->
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a
+                href="../../index.html"
+                class="nav-logo"
+                aria-label="Dev. — Home"
+            >
+                <svg
+                    viewBox="0 0 130 50"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    style="overflow: visible; height: 42px; width: auto"
+                >
+                    <defs>
+                        <linearGradient
+                            id="logo-grad"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="100%"
+                        >
+                            <stop offset="0%" stop-color="#FBC535" />
+                            <stop offset="50%" stop-color="#F9A825" />
+                            <stop offset="100%" stop-color="#C4831A" />
+                        </linearGradient>
+                    </defs>
+                    <text
+                        class="logo-text"
+                        x="6"
+                        y="40"
+                        font-family="'Amsterdam Handwriting', cursive"
+                        font-size="42"
+                        fill="url(#logo-grad)"
+                        stroke="url(#logo-grad)"
+                        stroke-width="0.5"
+                        paint-order="stroke fill"
+                    >
+                        Dev.
+                    </text>
+                </svg>
+            </a>
+
+            <ul class="nav-links" role="list">
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="work.html" class="nav-link">Work</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <button
+                class="theme-pill"
+                aria-label="Toggle light/dark theme"
+                role="switch"
+            >
+                <svg
+                    class="icon-sun"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <circle cx="12" cy="12" r="5" />
+                    <path
+                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                    />
+                </svg>
+                <div class="theme-thumb" aria-hidden="true"></div>
+                <svg
+                    class="icon-moon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                </svg>
+            </button>
+
+            <button
+                class="nav-burger"
+                aria-label="Open menu"
+                aria-expanded="false"
+            >
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+
+        <!-- Mobile menu -->
+        <div
+            class="nav-mobile"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+        >
+            <a href="about.html" class="nav-link">About</a>
+            <a href="work.html" class="nav-link">Work</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <button
+                class="theme-pill"
+                aria-label="Toggle theme"
+                role="switch"
+                style="margin-top: 16px"
+            >
+                <svg
+                    class="icon-sun"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <circle cx="12" cy="12" r="5" />
+                    <path
+                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                    />
+                </svg>
+                <div class="theme-thumb"></div>
+                <svg
+                    class="icon-moon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- ══ HERO ══════════════════════════════════════════════════ -->
+        <section class="hero" id="home" aria-label="Introduction">
+            <div
+                class="hero-orb hero-orb-1"
+                data-parallax="-0.05"
+                aria-hidden="true"
+            ></div>
+            <div
+                class="hero-orb hero-orb-2"
+                data-parallax="0.07"
+                aria-hidden="true"
+            ></div>
+
+            <div class="hero-left">
+                <p class="hero-eyebrow">Game Designer</p>
+                <h1 class="hero-tagline" data-scramble="load">
+                    Great worlds don't just exist — <br />they're designed.
+                    <br /><em>Let's create one together.</em>
+                </h1>
+                <p class="hero-sub">
+                    Design is about solving problems before the player even
+                    knows they exist. I specialize in translating complex
+                    concepts into seamless gameplay loops—crafting mechanics,
+                    systems, and worlds that feel inevitable in hindsight.
+                </p>
+                <div class="hero-actions">
+                    <a href="work.html" class="btn-primary">
+                        Check out my work
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M2 7h10M7 2l5 5-5 5"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </a>
+                    <a href="contact.html" class="btn-secondary"
+                        >Get in touch</a
+                    >
+                </div>
+            </div>
+
+            <!-- Geo canvas — pointer-events:none set in CSS -->
+            <div class="hero-right" data-parallax="-0.03" aria-hidden="true">
+                <canvas id="hero-geo"></canvas>
+            </div>
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- ══ ABOUT PREVIEW ════════════════════════════════════════ -->
+        <section
+            class="about-section section-wrap"
+            id="about"
+            aria-labelledby="about-heading"
+        >
+            <div class="section-inner">
+                <p class="section-label reveal" data-num="01">About</p>
+                <h2 class="section-title reveal" id="about-heading">
+                    Designing with <br /><em>intention and craft.</em>
+                </h2>
+
+                <div class="about-grid">
+                    <div class="about-bio reveal reveal-d1">
+                        <p>
+                            I start with the architecture. Whether it’s a level
+                            layout or a combat system, I build the rigid logic
+                            first to ensure the foundation is unbreakable. For
+                            me, design is about mapping out the "how" and "why"
+                            before a single asset is placed.
+                        </p>
+                        <p>
+                            That discipline carries over into everything I
+                            build. Whether it’s balancing a tabletop economy or
+                            scripting a character controller, I focus on the
+                            math and the mechanics that drive player agency.
+                            <strong
+                                >Game design, board games, digital
+                                systems</strong
+                            >
+                            — the medium changes but the thinking stays the
+                            same.
+                        </p>
+                        <p>
+                            I don't believe in "filler" design. Every mechanic
+                            should have a job to do. My goal is to bridge the
+                            gap between technical documentation and tactile
+                            gameplay, ensuring every system feels like it was
+                            always meant to be there.
+                        </p>
+                        <div style="margin-top: 32px">
+                            <a href="about.html" class="btn-secondary">
+                                More about me
+                                <svg
+                                    width="12"
+                                    height="12"
+                                    viewBox="0 0 14 14"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M2 7h10M7 2l5 5-5 5"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right column: skills -->
+                    <div class="reveal reveal-d2">
+                        <div
+                            class="skills-strip"
+                            style="
+                                margin-top: 0;
+                                padding-top: 0;
+                                border-top: none;
+                            "
+                            aria-label="Tools and disciplines"
+                        >
+                            <p class="skills-strip-label">
+                                Tools &amp; disciplines
+                            </p>
+                            <ul class="skills-list" role="list">
+                                <li class="skill-tag">Game Design</li>
+                                <li class="skill-tag">Systems Design</li>
+                                <li class="skill-tag">Unity</li>
+                                <li class="skill-tag">Unreal Engine</li>
+
+                                <li class="skill-tag">Board Game Design</li>
+                                <li class="skill-tag">UI/UX</li>
+                                <li class="skill-tag">Shaders/HLSL</li>
+                                <li class="skill-tag">Prototyping</li>
+                                <li class="skill-tag">Playtesting</li>
+                                <li class="skill-tag">Documentation</li>
+                                <li class="skill-tag">Tools Scripting</li>
+                                <li class="skill-tag">C#/C++</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- ══ WORK PREVIEW ══════════════════════════════════════════ -->
+        <section
+            class="work-section section-wrap"
+            id="work"
+            aria-labelledby="work-heading"
+        >
+            <div class="section-inner">
+                <p class="section-label reveal" data-num="02">Work</p>
+                <h2 class="section-title reveal" id="work-heading">
+                    Things I've <br /><em>actually made</em>
+                </h2>
+
+                <!-- Irregular grid: Turbo full-width, Auto Clash 3fr, DOTS 2fr -->
+                <div class="work-grid">
+                    <!-- Turbo — featured, full width -->
+                    <article
+                        class="project-card featured reveal"
+                        aria-labelledby="turbo-title"
+                    >
+                        <a
+                            href="projects/turbo/index.html"
+                            class="project-card-link"
+                            aria-label="View Turbo project details"
+                        >
+                            <div class="project-thumb">
+                                <img
+                                    src="resources/images/turbo-3.jpeg"
+                                    alt="Turbo board game card spread"
+                                    class="thumb-image"
+                                />
+                            </div>
+                            <div class="project-header">
+                                <span class="project-type"
+                                    >Board Game &middot; 2–3 Players</span
+                                >
+                            </div>
+                            <h3 class="project-name" id="turbo-title">Turbo</h3>
+                            <div class="project-body">
+                                <p class="project-desc">
+                                    Turbo turns the traditional race into a
+                                    zero-sum resource game. Players must
+                                    navigate a 44-tile board while shedding
+                                    their hand of cards, I focused on creating a
+                                    "comeback-capable" ecosystem where
+                                    disruption and tactical captures are the
+                                    primary tools for victory.
+                                </p>
+                                <ul class="project-tags" role="list">
+                                    <li class="project-tag">Card Management</li>
+                                    <li class="project-tag">Board Game</li>
+                                    <li class="project-tag">Party Racing</li>
+                                    <li class="project-tag">Easy to Learn</li>
+                                </ul>
+                                <span class="project-view-link">
+                                    View project
+                                    <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 14 14"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M2 7h10M7 2l5 5-5 5"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- Auto Clash — 3fr -->
+                    <article
+                        class="project-card reveal reveal-d1"
+                        aria-labelledby="autoclash-title"
+                    >
+                        <a
+                            href="projects/auto-clash/index.html"
+                            class="project-card-link"
+                            aria-label="View Auto Clash project details"
+                        >
+                            <div class="project-thumb">
+                                <img
+                                    src="resources/images/auto-unit-clash-shop.jpg"
+                                    alt="Balance spreadsheet and synergy matrix for Auto Clash"
+                                    class="thumb-image"
+                                />
+                            </div>
+                            <div class="project-header">
+                                <span class="project-type"
+                                    >Digital &middot; Game Design</span
+                                >
+                            </div>
+                            <h3 class="project-name" id="autoclash-title">
+                                Auto Clash
+                            </h3>
+                            <div class="project-body">
+                                <p class="project-desc">
+                                    An auto-chess roguelike where factions,
+                                    items, and classes create near-infinite
+                                    emergent synergies. Every run is a fresh
+                                    strategic puzzle.
+                                </p>
+                                <ul class="project-tags" role="list">
+                                    <li class="project-tag">Auto Chess</li>
+                                    <li class="project-tag">Roguelike</li>
+                                    <li class="project-tag">Random Items</li>
+                                    <li class="project-tag">Shop System</li>
+                                    <li class="project-tag">
+                                        Meta Progression
+                                    </li>
+                                    <li class="project-tag">GDD</li>
+                                </ul>
+                                <span class="project-view-link">
+                                    View project
+                                    <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 14 14"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M2 7h10M7 2l5 5-5 5"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- DOTS — 2fr -->
+                    <article
+                        class="project-card reveal reveal-d2"
+                        aria-labelledby="dots-title"
+                    >
+                        <a
+                            href="projects/dots/index.html"
+                            class="project-card-link"
+                            aria-label="View DOTS project details"
+                        >
+                            <div class="project-thumb">
+                                <img
+                                    src="resources/images/dots.webp"
+                                    alt="DOTS Unity technical demo screenshot"
+                                    class="thumb-image"
+                                />
+                            </div>
+                            <div class="project-header">
+                                <span class="project-type"
+                                    >Unity &middot; Technical Demo</span
+                                >
+                            </div>
+                            <h3 class="project-name" id="dots-title">DOTS</h3>
+                            <div class="project-body">
+                                <p class="project-desc">
+                                    A polished vertical mechanic of a simple
+                                    Match 3-style casual game demonstrating MVC
+                                    architecture in Unity to showcase technical
+                                    abilities.
+                                </p>
+                                <ul class="project-tags" role="list">
+                                    <li class="project-tag">Unity</li>
+                                    <li class="project-tag">Architecture</li>
+                                    <li class="project-tag">C#</li>
+                                    <li class="project-tag">Technical Demo</li>
+                                </ul>
+                                <span class="project-view-link">
+                                    View project
+                                    <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 14 14"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M2 7h10M7 2l5 5-5 5"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+                <!-- /work-grid -->
+
+                <div
+                    style="text-align: center; margin-top: 40px"
+                    class="reveal"
+                >
+                    <a href="work.html" class="btn-secondary">
+                        See all work
+                        <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M2 7h10M7 2l5 5-5 5"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- ══ CONTACT ═══════════════════════════════════════════════ -->
+        <section
+            class="contact-section section-wrap"
+            id="contact"
+            aria-labelledby="contact-heading"
+        >
+            <div class="contact-inner">
+                <p
+                    class="section-label reveal"
+                    data-num="03"
+                    style="justify-content: center"
+                >
+                    Contact
+                </p>
+                <h2 class="contact-title reveal" id="contact-heading">
+                    Got a game that<br />needs a <em>designer?</em>
+                </h2>
+                <p class="contact-sub reveal">
+                    Whether it's a collab, a hire, a commission, or just a good
+                    design conversation — feel free to reach out.
+                </p>
+                <a
+                    href="mailto:padhiarydebasish@gmail.com"
+                    class="contact-email reveal"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    padhiarydebasish@gmail.com
+                </a>
+
+                <div class="contact-links reveal">
+                    <!-- GitHub -->
+                    <a
+                        href="https://github.com/definitelynotdp"
+                        class="contact-link"
+                        aria-label="GitHub"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"
+                            />
+                        </svg>
+                        GitHub
+                    </a>
+                    <!-- LinkedIn -->
+                    <a
+                        href="https://www.linkedin.com/in/debasishpadhiary/"
+                        class="contact-link"
+                        aria-label="LinkedIn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"
+                            />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <!-- itch.io -->
+                    <a
+                        href="https://flint-chan.itch.io/"
+                        class="contact-link"
+                        aria-label="itch.io"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M2 6.5C2 4.5 5 3 12 3s10 1.5 10 3.5V8c0 1.1-.9 2-2 2h-1v8a2 2 0 01-2 2H7a2 2 0 01-2-2v-8H4a2 2 0 01-2-2V6.5z"
+                            />
+                        </svg>
+                        itch.io
+                    </a>
+                    <!-- Fiverr -->
+                    <a
+                        href="https://www.fiverr.com/users/debasish_dev/"
+                        class="contact-link"
+                        aria-label="Fiverr"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path d="M6 12h12M6 8h8M6 16h5" />
+                            <circle cx="18" cy="8" r="1" fill="currentColor" />
+                        </svg>
+                        Fiverr
+                    </a>
+                    <!-- WhatsApp -->
+                    <a
+                        href="https://wa.me/+917735808986"
+                        class="contact-link"
+                        aria-label="WhatsApp"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                            />
+                        </svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══ FOOTER ════════════════════════════════════════════════ -->
+        <footer class="footer">
+            <div class="footer-copy">
+                <span>Debasish Padhiary</span><br />&copy; 2025 &middot; All
+                rights reserved
+            </div>
+            <p class="footer-credit">Layla Design System</p>
+            <nav class="footer-links" aria-label="Footer links">
+                <a href="about.html" class="footer-link">About</a>
+                <a href="work.html" class="footer-link">Work</a>
+                <a href="contact.html" class="footer-link">Contact</a>
+            </nav>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="js/cursor.js"></script>
+        <script src="js/nav.js"></script>
+        <script src="js/scramble.js"></script>
+        <script src="js/effects.js"></script>
+    </body>
+</html>

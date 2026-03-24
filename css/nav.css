@@ -1,0 +1,259 @@
+/* ══════════════════════════════════════════════════════════════
+   NAV — v4
+   Sticky shrinking nav. Logo: 'Dev.' SVG text with draw-on.
+   Theme toggle: sun/moon pill, no text labels.
+   Theme switching: simple data-theme swap + CSS fade in base.css.
+══════════════════════════════════════════════════════════════ */
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 800;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(24px, 5vw, 80px);
+    gap: clamp(16px, 3vw, 40px);
+    transition:
+        height 0.4s var(--ease-out),
+        background 0.4s ease,
+        border-color 0.4s ease,
+        backdrop-filter 0.4s ease;
+    border-bottom: 1px solid transparent;
+}
+
+.nav.scrolled {
+    height: var(--nav-h-sm);
+    background: rgba(8, 12, 24, 0.82);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom-color: var(--overlay0);
+}
+
+[data-theme="light"] .nav.scrolled {
+    background: rgba(240, 244, 255, 0.82);
+}
+
+/* ── Logo ────────────────────────────────────────────────── */
+.nav-logo {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.nav-logo svg {
+    overflow: visible;
+    height: 42px;
+    width: auto;
+    transition: height 0.4s var(--ease-out);
+}
+.nav.scrolled .nav-logo svg {
+    height: 32px;
+}
+
+/* SVG text — Amsterdam Handwriting, stroke draw-on via nav.js */
+.logo-text {
+    font-family: "Amsterdam Handwriting", cursive;
+    font-size: 42px;
+    fill: none;
+    stroke: url(#logo-grad);
+    stroke-width: 1px;
+    paint-order: stroke fill;
+}
+
+/* After draw-on completes, nav.js adds .drawn to fill the text */
+.logo-text.drawn {
+    fill: url(#logo-grad);
+    stroke-width: 0.5px;
+    transition: fill 0.3s ease;
+}
+
+/* ── Nav links ───────────────────────────────────────────── */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 40px);
+}
+
+.nav-link {
+    position: relative;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--subtext0);
+    font-weight: 600;
+    padding: 4px 0;
+    transition: color 0.25s ease;
+    white-space: nowrap;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s var(--ease-out);
+}
+
+.nav-link:hover {
+    color: var(--text);
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+.nav-link.active {
+    color: var(--gold-text);
+}
+.nav-link.active::after {
+    width: 100%;
+    background: var(--gold-dim);
+}
+
+/* ── Theme toggle pill ───────────────────────────────────── */
+.theme-pill {
+    position: relative;
+    width: 56px;
+    height: 28px;
+    border-radius: 100px;
+    background: var(--surface1);
+    border: 1px solid var(--overlay0);
+    cursor: none;
+    flex-shrink: 0;
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+.theme-pill:hover {
+    border-color: var(--gold-dim);
+}
+
+.theme-pill .icon-sun {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    color: #fff;
+    transition: opacity 0.3s ease;
+    opacity: 0.45;
+    pointer-events: none;
+}
+.theme-pill .icon-moon {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    color: #fff;
+    transition: opacity 0.3s ease;
+    opacity: 0.45;
+    pointer-events: none;
+}
+.theme-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 1px 6px rgba(249, 168, 37, 0.4);
+    transition: transform 0.35s var(--ease-spring);
+    pointer-events: none;
+}
+
+/* Dark = thumb left, moon (right) active */
+[data-theme="dark"] .theme-thumb {
+    transform: translateX(0);
+}
+[data-theme="dark"] .theme-pill .icon-moon {
+    opacity: 1;
+}
+[data-theme="dark"] .theme-pill .icon-sun {
+    opacity: 0.35;
+}
+
+/* Light = thumb right, sun (left) active */
+[data-theme="light"] .theme-thumb {
+    transform: translateX(28px);
+}
+[data-theme="light"] .theme-pill .icon-sun {
+    opacity: 1;
+}
+[data-theme="light"] .theme-pill .icon-moon {
+    opacity: 0.35;
+}
+
+/* ── Mobile hamburger ────────────────────────────────────── */
+.nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px 4px;
+    margin-left: auto;
+}
+.nav-burger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--subtext1);
+    border-radius: 2px;
+    transition:
+        transform 0.35s var(--ease-spring),
+        opacity 0.25s ease;
+    transform-origin: center;
+}
+.nav-burger.open span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+}
+.nav-burger.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.nav-burger.open span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── Mobile overlay ──────────────────────────────────────── */
+.nav-mobile {
+    position: fixed;
+    inset: 0;
+    background: var(--crust);
+    z-index: 790;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+.nav-mobile.open {
+    opacity: 1;
+    pointer-events: all;
+}
+.nav-mobile .nav-link {
+    font-size: 13px;
+    letter-spacing: 0.25em;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .nav-links,
+    .theme-pill {
+        display: none;
+    }
+    .nav-burger {
+        display: flex;
+        margin-left: auto;
+    }
+}

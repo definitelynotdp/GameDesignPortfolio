@@ -1,0 +1,102 @@
+/* ══════════════════════════════════════════════════════════════
+   ABOUT.CSS
+   Styles specific to about.html — page hero, full bio layout,
+   sidebar, sub-headings.
+══════════════════════════════════════════════════════════════ */
+
+/* ── Page hero (shared across inner pages) ───────────────── */
+.page-hero {
+  padding-top: calc(var(--nav-h) + 60px);
+  padding-bottom: 56px;
+}
+
+.page-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-top: 16px;
+}
+
+.page-hero-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, #FBC535 0%, #F9A825 50%, #C4831A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Full about grid: bio + sidebar ──────────────────────── */
+.about-full-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 80px;
+  align-items: start;
+}
+
+/* Bio paragraphs */
+.about-full-bio p {
+  font-size: 15px;
+  color: var(--subtext1);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.about-full-bio p:last-child { margin-bottom: 0; }
+
+.about-full-bio strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Section sub-headings inside bio */
+.about-sub-heading {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--overlay0);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.about-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h-sm) + 24px);
+}
+
+.sidebar-block + .sidebar-block {
+  padding-top: 32px;
+  border-top: 1px solid var(--overlay0);
+}
+
+.sidebar-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--subtext0);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.sidebar-text {
+  font-size: 13px;
+  color: var(--subtext1);
+  line-height: 1.7;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .about-full-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .about-sidebar {
+    position: static;
+  }
+}

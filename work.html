@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Work — Debasish Padhiary, Game Designer."
+        />
+        <title>Work — Debasish Padhiary</title>
+        <link rel="stylesheet" href="css/tokens.css" />
+        <link rel="stylesheet" href="css/base.css" />
+        <link rel="stylesheet" href="css/cursor.css" />
+        <link rel="stylesheet" href="css/nav.css" />
+        <link rel="stylesheet" href="css/sections.css" />
+        <link rel="stylesheet" href="css/about.css" />
+        <!-- Apply saved theme before CSS renders to prevent flash -->
+        <script>
+            (function () {
+                var t = localStorage.getItem("layla-theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            })();
+        </script>
+        <script src="js/theme.js"></script>
+    </head>
+    <body>
+        <div id="nav-root" data-active="work"></div>
+
+        <!-- Page hero -->
+        <section class="page-hero section-wrap" aria-labelledby="page-title">
+            <div class="section-inner">
+                <p class="section-label" data-num="02">Work</p>
+                <h1
+                    class="page-hero-title"
+                    id="page-title"
+                    data-scramble="load"
+                >
+                    Things I've <br /><em>actually made.</em>
+                </h1>
+            </div>
+        </section>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- Work grid — same irregular layout as index.html -->
+        <section
+            class="work-section section-wrap"
+            style="
+                background: transparent;
+                padding-top: 64px;
+                padding-bottom: 80px;
+            "
+        >
+            <div class="section-inner">
+                <div class="work-grid">
+                    <!-- Turbo — featured, full width -->
+                    <article
+                        class="project-card featured reveal"
+                        aria-labelledby="turbo-title"
+                    >
+                        <a
+                            href="projects/turbo/index.html"
+                            class="project-card-link"
+                            aria-label="View Turbo project details"
+                        >
+                            <div class="project-thumb">
+                                <img
+                                    src="resources/images/turbo-3.jpeg"
+                                    alt="Turbo board game card spread"
+                                    class="thumb-image"
+                                />
+                            </div>
+                            <div class="project-header">
+                                <span class="project-type"
+                                    >Board Game &middot; 2–3 Players</span
+                                >
+                            </div>
+                            <h3 class="project-name" id="turbo-title">Turbo</h3>
+                            <div class="project-body">
+                                <p class="project-desc">
+                                    Turbo turns the traditional race into a
+                                    zero-sum resource game. Players must
+                                    navigate a 44-tile board while shedding
+                                    their hand of cards, I focused on creating a
+                                    "comeback-capable" ecosystem where
+                                    disruption and tactical captures are the
+                                    primary tools for victory.
+                                </p>
+                                <ul class="project-tags" role="list">
+                                    <li class="project-tag">Card Management</li>
+                                    <li class="project-tag">Board Game</li>
+                                    <li class="project-tag">Party Racing</li>
+                                    <li class="project-tag">Easy to Learn</li>
+                                </ul>
+                                <span class="project-view-link">
+                                    View project
+                                    <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 14 14"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M2 7h10M7 2l5 5-5 5"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- Auto Clash — 3fr -->
+                    <article
+                        class="project-card reveal reveal-d1"
+                        aria-labelledby="autoclash-title"
+                    >
+                        <a
+                            href="projects/auto-clash/index.html"
+                            class="project-card-link"
+                            aria-label="View Auto Clash project details"
+                        >
+                            <div class="project-thumb">
+                                <img
+                                    src="resources/images/auto-unit-clash-shop.jpg"
+                                    alt="Balance spreadsheet and synergy matrix for Auto Clash"
+                                    class="thumb-image"
+                                />
+                            </div>
+                            <div class="project-header">
+                                <span class="project-type"
+                                    >Digital &middot; Game Design</span
+                                >
+                            </div>
+                            <h3 class="project-name" id="autoclash-title">
+                                Auto Clash
+                            </h3>
+                            <div class="project-body">
+                                <p class="project-desc">
+                                    An auto-chess roguelike where factions,
+                                    items, and classes create near-infinite
+                                    emergent synergies. Every run is a fresh
+                                    strategic puzzle.
+                                </p>
+                                <ul class="project-tags" role="list">
+                                    <li class="project-tag">Auto Chess</li>
+                                    <li class="project-tag">Roguelike</li>
+                                    <li class="project-tag">Random Items</li>
+                                    <li class="project-tag">Shop System</li>
+                                    <li class="project-tag">
+                                        Meta Progression
+                                    </li>
+                                    <li class="project-tag">GDD</li>
+                                </ul>
+                                <span class="project-view-link">
+                                    View project
+                                    <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 14 14"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M2 7h10M7 2l5 5-5 5"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- DOTS — 2fr -->
+                    <article
+                        class="project-card reveal reveal-d2"
+                        aria-labelledby="dots-title"
+                    >
+                        <a
+                            href="projects/dots/index.html"
+                            class="project-card-link"
+                            aria-label="View DOTS project details"
+                        >
+                            <div class="project-thumb">
+                                <img
+                                    src="resources/images/dots.webp"
+                                    alt="DOTS Unity technical demo screenshot"
+                                    class="thumb-image"
+                                />
+                            </div>
+                            <div class="project-header">
+                                <span class="project-type"
+                                    >Unity &middot; Technical Demo</span
+                                >
+                            </div>
+                            <h3 class="project-name" id="dots-title">DOTS</h3>
+                            <div class="project-body">
+                                <p class="project-desc">
+                                    A polished vertical mechanic of a simple
+                                    Match 3-style casual game demonstrating MVC
+                                    architecture in Unity to showcase technical
+                                    abilities.
+                                </p>
+                                <ul class="project-tags" role="list">
+                                    <li class="project-tag">Unity</li>
+                                    <li class="project-tag">Architecture</li>
+                                    <li class="project-tag">C#</li>
+                                    <li class="project-tag">Technical Demo</li>
+                                </ul>
+                                <span class="project-view-link">
+                                    View project
+                                    <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 14 14"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            d="M2 7h10M7 2l5 5-5 5"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-copy">
+                <span>Debasish Padhiary</span><br />&copy; 2025 &middot; All
+                rights reserved
+            </div>
+            <p class="footer-credit">Layla Design System</p>
+            <nav class="footer-links" aria-label="Footer links">
+                <a href="index.html" class="footer-link">Home</a>
+                <a href="about.html" class="footer-link">About</a>
+                <a href="contact.html" class="footer-link">Contact</a>
+            </nav>
+        </footer>
+
+        <script src="js/nav-component.js"></script>
+        <script src="js/cursor.js"></script>
+        <script src="js/nav.js"></script>
+        <script src="js/scramble.js"></script>
+        <script src="js/effects.js"></script>
+    </body>
+</html>

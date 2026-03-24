@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Turbo — A racing card game by Debasish Padhiary."
+        />
+        <title>Turbo &mdash; Debasish Padhiary</title>
+        <link rel="stylesheet" href="../../css/tokens.css" />
+        <link rel="stylesheet" href="../../css/base-project.css" />
+        <link rel="stylesheet" href="../../css/cursor.css" />
+        <link rel="stylesheet" href="../../css/nav.css" />
+        <link rel="stylesheet" href="../../css/sections.css" />
+        <link rel="stylesheet" href="../../css/project.css" />
+        <script>
+            (function () {
+                var t = localStorage.getItem("layla-theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            })();
+        </script>
+        <script src="../../js/theme.js"></script>
+    </head>
+    <body>
+        <div id="nav-root"></div>
+
+        <section
+            class="project-hero section-wrap"
+            aria-labelledby="project-title"
+        >
+            <div class="section-inner">
+                <div class="project-hero-meta">
+                    <a href="../../work.html" class="back-link">
+                        <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 7H2M7 2L2 7l5 5"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                        All work
+                    </a>
+                </div>
+
+                <p class="project-page-type">
+                    Board Game &middot; 2&ndash;3 Players
+                </p>
+                <h1
+                    class="project-page-title"
+                    id="project-title"
+                    data-scramble="load"
+                >
+                    Turbo
+                </h1>
+
+                <ul
+                    class="project-tags"
+                    role="list"
+                    style="
+                        margin-top: 16px;
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 6px;
+                    "
+                >
+                    <li class="project-tag">Card Management</li>
+                    <li class="project-tag">Board Game</li>
+                    <li class="project-tag">Party Racing</li>
+                    <li class="project-tag">Easy to Learn</li>
+                </ul>
+
+                <div class="project-cover">
+                    <img
+                        src="../../resources/images/turbo-4.jpeg"
+                        alt="Turbo board layout with dice and cards"
+                        class="thumb-image"
+                    />
+                </div>
+
+                <div class="project-meta-strip">
+                    <div class="meta-item">
+                        <p class="meta-label">Type</p>
+                        <p class="meta-value">Board Game</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Players</p>
+                        <p class="meta-value">2&ndash;3</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Core mechanic</p>
+                        <p class="meta-value">Card and Board Management</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Start condition</p>
+                        <p class="meta-value">
+                            Prime roll on a 2d6 (25% chance of entry)
+                        </p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Win condition</p>
+                        <p class="meta-value">3 laps + empty hand</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px">
+                    <a
+                        href="https://www.notion.so/Turbo-GDD-30adf6a21d1780368803fb280ec645e9"
+                        target="_blank"
+                        class="meta-label"
+                        style="
+                            text-decoration: underline;
+                            font-size: 0.8rem;
+                            opacity: 0.8;
+                        "
+                    >
+                        View Detailed GDD on Notion
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <main class="project-writeup section-wrap">
+            <div class="section-inner">
+                <h2>Overview</h2>
+
+                <div class="write-pair">
+                    <div class="write-pair-image">
+                        <img
+                            src="../../resources/images/turbo-1.jpeg"
+                            alt="Turbo board layout design"
+                            class="thumb-image"
+                        />
+                    </div>
+                    <div class="write-pair-text">
+                        <p>
+                            Turbo started as a weekend project with friends and
+                            ended with a moment nobody saw coming. Player One
+                            was almost winning—close to the finish line—and
+                            right before the last turn, Player Two pushed him
+                            back with additional cards and pulled ahead. That’s
+                            Turbo. It lives in these swinging strategic moments.
+                        </p>
+                        <p>
+                            Turbo is a 2-3 player racing/card management board
+                            game. One of the playtesters described it as a
+                            “fusion between Uno and Ludo” and I concur. It feels
+                            like a board game version of a party racing game
+                            like Mario Kart. While the game started as a
+                            simplified prototype of a TTRPG for a school
+                            project, the positive reception on playtest made me
+                            curious about its potential.
+                        </p>
+                    </div>
+                </div>
+
+                <h2>How do you play it?</h2>
+
+                <div class="write-pair flip">
+                    <div class="write-pair-image">
+                        <img
+                            src="../../resources/images/turbo-2.jpeg"
+                            alt="Sample Special cards"
+                            class="thumb-image"
+                        />
+                    </div>
+                    <div class="write-pair-text">
+                        <p>
+                            Win condition for this game is pretty
+                            straightforward—End 3 laps first with no cards in
+                            hand. Players take turns throwing 2d6 dice,
+                            discarding a card each turn, and moving forward.
+                        </p>
+                        <p>
+                            You start at the board by rolling a prime number (2,
+                            3, 5, 7, 11). This unorthodox starting choice
+                            ensures players have a high enough probability (25%)
+                            to make a comeback once they are eliminated. It
+                            prevents slow starts—crucial for a racing game—while
+                            keeping the randomized start so it doesn’t feel
+                            “free.”
+                        </p>
+                    </div>
+                </div>
+
+                <h2>Cards & Movement</h2>
+
+                <div class="write-solo">
+                    <p>
+                        <strong>Numbered Kingdom Cards:</strong> Regular cards
+                        (0-8) with no effects or cost. You play cards from the
+                        current ruling kingdom or play the same number as the
+                        last played card (similar to Uno). These exist to pad
+                        out the game and give players a neutral action.
+                    </p>
+                    <p>
+                        <strong>Neutral Special Cards:</strong> These have an
+                        associated cost to play and can be played anytime
+                        regardless of the kingdom. If a special card is played,
+                        the cost is subtracted from the Roll Value (RV) and the
+                        rest is used to move. If no special card is played, you
+                        use the whole RV to move.
+                    </p>
+                </div>
+
+                <h2>Capturing Opponents</h2>
+
+                <div class="write-pair">
+                    <div class="write-pair-image">
+                        <img
+                            src="../../resources/images/turbo-3.jpeg"
+                            alt="Sample Kingdom cards"
+                            class="thumb-image"
+                        />
+                    </div>
+                    <div class="write-pair-text">
+                        <p>
+                            When you land on a preoccupied cell, you eliminate
+                            the resident and get a +1d6 roll advantage. The
+                            eliminated player retains their hand and score but
+                            is sent off-board and needs to roll a prime number
+                            to start again.
+                        </p>
+                        <p>
+                            You cannot capture on Common Safe Zones or on a
+                            player's own Kingdom-Specific Safe Zone. All other
+                            tiles are valid capture locations, including other
+                            kingdoms' safe zones.
+                        </p>
+                    </div>
+                </div>
+
+                <h2>Design Challenge</h2>
+
+                <div class="write-solo">
+                    <p>
+                        Racing games have an inherent flaw: once someone pulls
+                        ahead, catching up feels impossible. I needed to
+                        translate this into a turn-based game without making it
+                        feel arbitrary. Special cards were the first
+                        solution—allowing players to sacrifice board advantage
+                        to disrupt others.
+                    </p>
+                    <p>
+                        The capture mechanic added the "bumping" players wanted,
+                        but an entry roll of 12 was a death sentence. Iterating
+                        through models, I landed on prime numbers. A 25%
+                        re-entry chance means captures are punishing but not
+                        game-ending. This replaced the original double-six
+                        start, preventing slow openings and keeping momentum
+                        from turn one.
+                    </p>
+                </div>
+
+                <h2>Current State</h2>
+
+                <div class="write-pair flip">
+                    <div class="write-pair-image">
+                        <img
+                            src="../../resources/images/turbo-4.jpeg"
+                            alt="Board & Cards Overview"
+                            class="thumb-image"
+                        />
+                    </div>
+                    <div class="write-pair-text">
+                        <p>
+                            This was a weekend prototype that playtested better
+                            than expected. The core loop is solid, and the
+                            tension between emptying your hand and racing fast
+                            forces actual decisions instead of autopilot
+                            optimization.
+                        </p>
+                        <p>
+                            Next steps: Card costs need a proper balance pass
+                            with data. Capture frequency and Void Blessing power
+                            levels need more sessions to dial in.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="section-wrap">
+            <div class="section-inner">
+                <div class="project-nav">
+                    <a href="../../work.html" class="btn-secondary"
+                        >&larr; All work</a
+                    >
+                    <a
+                        href="../../projects/auto-clash/index.html"
+                        class="btn-secondary"
+                        >Next: Auto Clash &rarr;</a
+                    >
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-copy">
+                <span>Debasish Padhiary</span><br />&copy; 2025 &middot; All
+                rights reserved
+            </div>
+            <nav class="footer-links" aria-label="Footer links">
+                <a href="../../index.html" class="footer-link">Home</a>
+                <a href="../../work.html" class="footer-link">Work</a>
+                <a href="../../contact.html" class="footer-link">Contact</a>
+            </nav>
+        </footer>
+
+        <script src="../../js/nav-component.js"></script>
+        <script src="../../js/cursor.js"></script>
+        <script src="../../js/nav.js"></script>
+        <script src="../../js/scramble.js"></script>
+        <script src="../../js/effects.js"></script>
+    </body>
+</html>

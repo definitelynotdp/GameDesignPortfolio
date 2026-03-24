@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Dots &mdash; Unity MVC technical demo by Debasish Padhiary."
+        />
+        <title>Dots &mdash; Debasish Padhiary</title>
+        <link rel="stylesheet" href="../../css/tokens.css" />
+        <link rel="stylesheet" href="../../css/base-project.css" />
+        <link rel="stylesheet" href="../../css/cursor.css" />
+        <link rel="stylesheet" href="../../css/nav.css" />
+        <link rel="stylesheet" href="../../css/sections.css" />
+        <link rel="stylesheet" href="../../css/project.css" />
+        <script>
+            (function () {
+                var t = localStorage.getItem("layla-theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            })();
+        </script>
+        <script src="../../js/theme.js"></script>
+    </head>
+    <body>
+        <div id="nav-root"></div>
+
+        <section
+            class="project-hero section-wrap"
+            aria-labelledby="project-title"
+        >
+            <div class="section-inner">
+                <div class="project-hero-meta">
+                    <a href="../../work.html" class="back-link">
+                        <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 7H2M7 2L2 7l5 5"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                        All work
+                    </a>
+                </div>
+
+                <p class="project-page-type">Unity &middot; Technical Demo</p>
+                <h1
+                    class="project-page-title"
+                    id="project-title"
+                    data-scramble="load"
+                >
+                    Dots
+                </h1>
+
+                <ul
+                    class="project-tags"
+                    role="list"
+                    style="
+                        margin-top: 16px;
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 6px;
+                    "
+                >
+                    <li class="project-tag">Unity</li>
+                    <li class="project-tag">Architecture</li>
+                    <li class="project-tag">C#</li>
+                    <li class="project-tag">Technical Demo</li>
+                </ul>
+
+                <div
+                    class="project-cover"
+                    style="
+                        height: 440px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        background: rgba(255, 255, 255, 1);
+                        overflow: hidden;
+                        border-radius: 12px;
+                        width: 100%;
+                    "
+                >
+                    <img
+                        src="../../resources/images/dots.gif"
+                        alt="Dots gameplay"
+                        style="height: 100%; width: auto; object-fit: contain"
+                    />
+                </div>
+
+                <div class="project-meta-strip">
+                    <div class="meta-item">
+                        <p class="meta-label">Engine</p>
+                        <p class="meta-value">Unity</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Architecture</p>
+                        <p class="meta-value">MVP</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Language</p>
+                        <p class="meta-value">C#</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Type</p>
+                        <p class="meta-value">Technical Demo</p>
+                    </div>
+                </div>
+
+                <div
+                    class="doc-links"
+                    style="
+                        margin-top: 32px;
+                        display: flex;
+                        gap: 32px;
+                        justify-content: center;
+                        align-items: center;
+                    "
+                >
+                    <a
+                        href="https://flint-chan.itch.io/dots"
+                        target="_blank"
+                        class="doc-link"
+                        style="
+                            text-decoration: underline;
+                            text-underline-offset: 6px;
+                            font-size: 0.95rem;
+                            opacity: 0.7;
+                            transition:
+                                opacity 0.2s,
+                                color 0.2s;
+                            font-family: var(--font-body);
+                        "
+                        >Play on itch.io &nearr;</a
+                    >
+                </div>
+            </div>
+        </section>
+
+        <main class="project-writeup section-wrap">
+            <div class="section-inner">
+                <h2>What it is</h2>
+                <div class="write-solo">
+                    <p>
+                        Dots is a small, polished mechanic built as a technical
+                        showcase. The gameplay is intentionally simple — drag
+                        adjacent dots of the same colour, rack up a score. The
+                        point isn't the game. It's what's holding it together.
+                    </p>
+                </div>
+
+                <h2>The Architecture</h2>
+                <div class="write-pair">
+                    <div class="write-pair-image">
+                        <img
+                            src="../../resources/images/dots-project-structure.png"
+                            alt="Model-View-Presenter project structure"
+                            style="width: 100%; border-radius: 8px"
+                        />
+                    </div>
+                    <div class="write-pair-text">
+                        <p>
+                            The <code>Scripts/</code> directory follows a
+                            Model-View-Presenter (MVP) pattern. Models are pure
+                            data containers — no logic, just state. Presenters
+                            are the <code>MonoBehaviours</code> that actually
+                            run the show, handling all the presentational logic.
+                            Views are what you see in the Scene Hierarchy.
+                            Services handle side effects — sounds, prefab
+                            spawning, that sort of thing — without touching any
+                            of the presentation layer.
+                        </p>
+                        <p>
+                            For dependency injection I leaned on Unity's
+                            built-in serialization instead of writing a bunch of
+                            <code>GetComponent&lt;&gt;()</code> chains.
+                            Dependencies get dragged into
+                            <code>public</code> fields and a
+                            <code>[NotNull]</code> attribute catches anything
+                            missing at build time. It keeps things readable and
+                            makes individual components easy to test in
+                            isolation.
+                        </p>
+                    </div>
+                </div>
+
+                <h2>A few things worth calling out</h2>
+                <div class="write-solo">
+                    <p>
+                        The whole project uses coroutines in a fire-and-forget
+                        style. I looked at <code>async/await</code> but
+                        coroutines did the job fine here — and they play nicer
+                        with WebGL builds anyway.
+                    </p>
+                    <p>
+                        The thing I'd steal for every future project: making
+                        methods <code>static</code> wherever possible. I started
+                        experimenting with it in
+                        <code>ProgressBarPresenter.cs</code> and it just
+                        clicked. Logic decoupled from state, dependencies made
+                        explicit, functions that are easy to reason about on
+                        their own. Less hidden state means less debugging at
+                        2am.
+                    </p>
+                </div>
+
+                <h2>Honest scope notes</h2>
+                <div class="write-solo">
+                    <p>
+                        I could only grab the first 13 note sound effects from
+                        the original game, as well as the square chime sound
+                        effect. I assume there are more.
+                    </p>
+                    <p>
+                        In the original game, rectangles will trigger a similar
+                        chime sound as when a square is detected. However, I
+                        don't perform any special handling of rectangles, and
+                        simply treat it as a normal sequence of connected dots.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <div class="section-wrap">
+            <div class="section-inner">
+                <div class="project-nav">
+                    <a
+                        href="../../projects/auto-clash/index.html"
+                        class="btn-secondary"
+                        >&larr; Auto Clash</a
+                    >
+                    <a href="../../work.html" class="btn-secondary"
+                        >All work &rarr;</a
+                    >
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-copy">
+                <span>Debasish Padhiary</span><br />&copy; 2025 &middot; All
+                rights reserved
+            </div>
+            <p class="footer-credit">Layla Design System</p>
+            <nav class="footer-links" aria-label="Footer links">
+                <a href="../../index.html" class="footer-link">Home</a>
+                <a href="../../work.html" class="footer-link">Work</a>
+                <a href="../../contact.html" class="footer-link">Contact</a>
+            </nav>
+        </footer>
+
+        <script src="../../js/nav-component.js"></script>
+        <script src="../../js/cursor.js"></script>
+        <script src="../../js/nav.js"></script>
+        <script src="../../js/scramble.js"></script>
+        <script src="../../js/effects.js"></script>
+    </body>
+</html>

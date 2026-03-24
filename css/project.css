@@ -1,0 +1,263 @@
+/* ══════════════════════════════════════════════════════════════
+   PROJECT PAGES — v5
+   Single-column write-up with alternating image/text pairs
+   (magazine style). No sidebar — meta info lives in a strip
+   below the cover image.
+
+   Layout per section:
+     .write-pair           — grid: image + text, alternating sides
+     .write-pair.flip      — reverses order (text left, image right)
+     .write-solo           — full-width text with no image
+     .write-image-full     — full-width standalone image
+══════════════════════════════════════════════════════════════ */
+
+/* ── Page hero ───────────────────────────────────────────── */
+.project-hero {
+  padding-top: calc(var(--nav-h) + 60px);
+  padding-bottom: 0;
+}
+
+.project-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--subtext0);
+  transition: color 0.2s ease;
+}
+.back-link:hover { color: var(--subtext1); }
+.back-link:hover svg { transform: translateX(-3px); }
+.back-link svg { transition: transform 0.2s var(--ease-spring); }
+
+.project-page-type {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+}
+
+.project-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+/* ── Cover image ─────────────────────────────────────────── */
+.project-cover {
+  width: 100%;
+  aspect-ratio: 21/9;
+  background: var(--surface1);
+  margin-top: 40px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  overflow: hidden;
+}
+
+.project-cover img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.project-cover .thumb-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.project-cover .thumb-placeholder span {
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--subtext0);
+}
+
+/* ── Meta strip — below cover, above write-up ────────────── */
+/* Horizontal row of key/value pairs */
+.project-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid var(--overlay0);
+  border-top: none;
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  overflow: hidden;
+  margin-bottom: 64px;
+}
+
+.meta-item {
+  flex: 1;
+  min-width: 120px;
+  padding: 16px 24px;
+  border-right: 1px solid var(--overlay0);
+  background: var(--mantle);
+}
+
+.meta-item:last-child { border-right: none; }
+
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--subtext0);
+  margin-bottom: 5px;
+}
+
+.meta-value {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ── Write-up content ────────────────────────────────────── */
+.project-writeup {
+  padding-bottom: 80px;
+}
+
+/* Section heading within write-up */
+.project-writeup h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--overlay0);
+  margin-top: 56px;
+}
+
+.project-writeup h2:first-child { margin-top: 0; }
+
+/* ── Alternating image+text pair ─────────────────────────── */
+.write-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+/* .flip reverses: text left, image right */
+.write-pair.flip {
+  direction: rtl; /* flips column order */
+}
+.write-pair.flip > * {
+  direction: ltr; /* restore text direction inside */
+}
+
+/* Image in a pair */
+.write-pair-image {
+  width: 100%;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface1);
+  aspect-ratio: 4/3;
+}
+
+.write-pair-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Placeholder for write-pair image */
+.write-pair-image .thumb-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 200px;
+}
+
+/* Text in a pair */
+.write-pair-text p {
+  font-size: 15px;
+  color: var(--subtext1);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.write-pair-text p:last-child { margin-bottom: 0; }
+.write-pair-text strong { color: var(--text); font-weight: 600; }
+
+/* ── Full-width text block (no image) ────────────────────── */
+.write-solo {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.write-solo p {
+  font-size: 15px;
+  color: var(--subtext1);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.write-solo p:last-child { margin-bottom: 0; }
+.write-solo strong { color: var(--text); font-weight: 600; }
+
+/* ── Full-width standalone image ─────────────────────────── */
+.write-image-full {
+  width: 100%;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface1);
+  aspect-ratio: 16/9;
+  margin-bottom: 48px;
+}
+
+.write-image-full img { width: 100%; height: 100%; object-fit: cover; }
+.write-image-full .thumb-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 240px;
+}
+
+/* Image caption */
+.img-caption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--subtext0);
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 32px;
+}
+
+/* ── Prev/Next navigation ────────────────────────────────── */
+/* Supports both between-pages-within-project and between-projects */
+.project-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 48px 0 64px;
+  border-top: 1px solid var(--overlay0);
+  margin-top: 32px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .write-pair,
+  .write-pair.flip {
+    grid-template-columns: 1fr;
+    direction: ltr;
+  }
+
+  .project-meta-strip { flex-direction: column; }
+  .meta-item { border-right: none; border-bottom: 1px solid var(--overlay0); }
+  .meta-item:last-child { border-bottom: none; }
+
+  .project-cover { aspect-ratio: 16/9; }
+}

@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Auto Clash — Auto-chess roguelike by Debasish Padhiary."
+        />
+        <title>Auto Clash — Debasish Padhiary</title>
+        <link rel="stylesheet" href="../../css/tokens.css" />
+        <link rel="stylesheet" href="../../css/base-project.css" />
+        <link rel="stylesheet" href="../../css/cursor.css" />
+        <link rel="stylesheet" href="../../css/nav.css" />
+        <link rel="stylesheet" href="../../css/sections.css" />
+        <link rel="stylesheet" href="../../css/project.css" />
+        <script>
+            (function () {
+                var t = localStorage.getItem("layla-theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            })();
+        </script>
+        <script src="../../js/theme.js"></script>
+        <style>
+            /* Center the Doc Links */
+            .doc-links {
+                margin-top: 32px;
+                display: flex;
+                gap: 32px;
+                justify-content: center; /* This centers them */
+                align-items: center;
+            }
+            .doc-link {
+                text-decoration: underline;
+                text-underline-offset: 6px;
+                font-size: 0.95rem;
+                opacity: 0.7;
+                transition:
+                    opacity 0.2s,
+                    color 0.2s;
+                font-family: var(--font-body);
+            }
+            .doc-link:hover {
+                opacity: 1;
+                color: var(--accent-color);
+            }
+
+            /* Fix for the 2000x2000 square logo in a rectangle container */
+            .project-cover {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: rgba(255, 255, 255, 0.02);
+                height: 500px; /* Forced height to handle the square better */
+                overflow: hidden;
+                border-radius: 12px;
+            }
+            .project-cover img {
+                height: 100%;
+                width: auto;
+                object-fit: contain;
+            }
+
+            /* Collapsible Styling */
+            details.gdd-section {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 32px 0;
+            }
+            summary {
+                font-family: var(--font-heading);
+                font-size: 1.2rem;
+                font-weight: 600;
+                cursor: pointer;
+                list-style: none;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+            }
+            summary::-webkit-details-marker {
+                display: none;
+            }
+            summary::after {
+                content: "↓";
+                opacity: 0.5;
+            }
+            details[open] summary::after {
+                transform: rotate(180deg);
+            }
+            .details-content {
+                padding-top: 24px;
+                line-height: 1.8;
+                color: var(--text-secondary);
+            }
+        </style>
+    </head>
+    <body>
+        <div id="nav-root"></div>
+
+        <section class="project-hero section-wrap">
+            <div class="section-inner">
+                <div class="project-hero-meta">
+                    <a href="../../work.html" class="back-link">
+                        <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                        >
+                            <path
+                                d="M12 7H2M7 2L2 7l5 5"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                        All work
+                    </a>
+                </div>
+
+                <p class="project-page-type">Digital &middot; Game Design</p>
+                <h1
+                    class="project-page-title"
+                    id="project-title"
+                    data-scramble="load"
+                >
+                    Auto Clash
+                </h1>
+
+                <ul class="project-tags" role="list">
+                    <li class="project-tag">Auto-Chess</li>
+                    <li class="project-tag">Roguelike</li>
+                    <li class="project-tag">Systems Design</li>
+                    <li class="project-tag">GDD</li>
+                </ul>
+
+                <div class="project-cover">
+                    <img
+                        src="../../resources/images/auto-unit-logo.png"
+                        alt="Auto Clash Logo"
+                    />
+                </div>
+
+                <div class="project-meta-strip">
+                    <div class="meta-item">
+                        <p class="meta-label">Type</p>
+                        <p class="meta-value">Digital Game</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Genre</p>
+                        <p class="meta-value">Auto-Chess &middot; Roguelike</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Deliverable</p>
+                        <p class="meta-value">GDD + Spreadsheet</p>
+                    </div>
+                </div>
+
+                <div class="doc-links">
+                    <a
+                        href="https://www.notion.so/Auto-Clash-GDD-cc0357109ed84ddb8203b0d2585ff378"
+                        target="_blank"
+                        class="doc-link"
+                        >View full GDD (Notion)</a
+                    >
+                    <a
+                        href="https://docs.google.com/spreadsheets/d/17V-p0zDHhbq3Q3FGlQmOBGDUgyvqK99X9ATz4hpfLkQ/edit?usp=sharing"
+                        target="_blank"
+                        class="doc-link"
+                        >Balance Spreadsheet (Google Docs)</a
+                    >
+                </div>
+            </div>
+        </section>
+
+        <main class="project-writeup section-wrap">
+            <div class="section-inner">
+                <details class="gdd-section" open>
+                    <summary>01. Project Overview</summary>
+                    <div class="details-content">
+                        <p>
+                            Auto Unit Clash started as a question:
+                            <strong
+                                >What happens when you combine auto-chess with
+                                roguelike progression?</strong
+                            >
+                            I hadn't seen it done in a way that felt right, so I
+                            built it myself.
+                        </p>
+
+                        <div
+                            style="
+                                margin: 32px 0;
+                                padding: 24px;
+                                border-left: 1px solid var(--accent-color, #fff);
+                                background: rgba(255, 255, 255, 0.02);
+                            "
+                        >
+                            <p>
+                                <strong>Target Platform:</strong> PC and Mobile
+                            </p>
+                            <p><strong>Session Length:</strong> 25-30 min</p>
+                            <p>
+                                <strong>Win Condition:</strong> Reach the end of
+                                the dungeon and return safely.
+                            </p>
+                            <p>
+                                <strong>Loss Condition:</strong> All units
+                                eliminated with no resources to continue.
+                            </p>
+                        </div>
+
+                        <h3>Design Pillars</h3>
+                        <ul style="margin-bottom: 24px">
+                            <li>
+                                <strong>Strategic army composition</strong> via
+                                faction/class synergies.
+                            </li>
+                            <li>
+                                <strong>Economic management</strong> balancing
+                                immediate power vs. long-term investment.
+                            </li>
+                            <li>
+                                <strong>Tactical item usage</strong> for clutch
+                                moments.
+                            </li>
+                            <li>
+                                <strong>Meta Progression</strong> via permanent
+                                outside-of-combat upgrades.
+                            </li>
+                        </ul>
+
+                        <p>
+                            This portfolio showcases the core systems design and
+                            balance work. The faction and class bonus frameworks
+                            are complete, with 8 fully designed units
+                            demonstrating how individual unit design supports
+                            broader strategic identities. Balance calculations
+                            include DPS projections, cost efficiency metrics,
+                            and survival time estimates.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="gdd-section">
+                    <summary>02. Design Challenges</summary>
+                    <div class="details-content">
+                        <style>
+                            .sec {
+                                padding: 0 0 2rem;
+                            }
+                            .sec h3 {
+                                font-size: 12px;
+                                font-weight: 600;
+                                color: var(--text-primary);
+                                margin: 2rem 0 0.75rem;
+                                padding-top: 2rem;
+                                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                                letter-spacing: 0.06em;
+                                text-transform: uppercase;
+                            }
+                            .sec p {
+                                margin: 0 0 1rem;
+                            }
+                            .sec ul {
+                                margin: 0 0 1rem;
+                                padding-left: 1.25rem;
+                            }
+                            .sec ul li {
+                                margin-bottom: 0.6rem;
+                            }
+                            .problem-box {
+                                border-left: 1px solid rgba(255, 255, 255, 0.2);
+                                padding: 0.85rem 1.1rem;
+                                margin: 1.25rem 0;
+                            }
+                            .problem-box ul {
+                                margin: 0;
+                                padding-left: 1.2rem;
+                                font-size: 14px;
+                                line-height: 1.7;
+                            }
+                            .problem-box ul li {
+                                margin-bottom: 0.5rem;
+                            }
+                            .solution-box {
+                                border-left: 1px solid rgba(255, 255, 255, 0.2);
+                                padding: 0.85rem 1.1rem;
+                                margin: 1.25rem 0;
+                            }
+                            .solution-box ul {
+                                margin: 0;
+                                padding-left: 1.2rem;
+                                font-size: 14px;
+                                line-height: 1.7;
+                            }
+                            .solution-box ul li {
+                                margin-bottom: 0.5rem;
+                            }
+                            .pull-quote {
+                                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                                border-bottom: 1px solid
+                                    rgba(255, 255, 255, 0.1);
+                                padding: 1rem 0;
+                                margin: 1.5rem 0;
+                                font-size: 15px;
+                                font-weight: 600;
+                                line-height: 1.6;
+                            }
+                        </style>
+
+                        <div class="sec">
+                            <p>
+                                This game started as an
+                                <strong>auto chess meets tower defence</strong>.
+                                Some of the design pillars I started with were:
+                            </p>
+                            <ul>
+                                <li>
+                                    <strong>Continuous Growth</strong> - the
+                                    game rewarded constant micro management and
+                                    punished downtime. this was achieved by
+                                    having shops being permanently available and
+                                    rerolls as a core skill. This is a very
+                                    classic auto chess design where the player
+                                    is essentially a 'manager.'
+                                </li>
+                                <li>
+                                    <strong
+                                        >Economic skill as Mechanical
+                                        skill</strong
+                                    >
+                                    - This was partially inspired from TFT, I
+                                    treated economy mastery as a form of skill
+                                    and rewarded with well timed power spikes.
+                                    Spending was always rewarded (eventually).
+                                    Even if you spend a lot on rerolls, you were
+                                    rewarded for interacting with shop as
+                                    spending always translated as XP and
+                                    hoarding past interest breakpoint was not
+                                    worth it. This created
+                                    <strong>momentum-based gameplay</strong>.
+                                    Once ahead, player stayed ahead.
+                                </li>
+                            </ul>
+
+                            <h3>Problems this created</h3>
+                            <div class="problem-box">
+                                <ul>
+                                    <li>
+                                        Power Deterministic Over Time - If you
+                                        lived long enough, you
+                                        <em>would</em> see good units, RNG was
+                                        smoothed by volume and early luck
+                                        mattered less than long-term planning.
+                                        The game bent toward inevitability which
+                                        would lead to stagnant late games. This
+                                        leaves little room of late game skill
+                                        expression over time.
+                                    </li>
+                                    <li>
+                                        Everything talked to everything- Gold →
+                                        XP → shop → units → board → more gold.
+                                        Every action was rewarded and there was
+                                        no clear choice.
+                                    </li>
+                                    <li>
+                                        Players optimized by never spending in
+                                        item shop, just compounded in unit shop
+                                        forced item shop visits created "tax"
+                                        feeling, which felt forced and not
+                                        strategic.
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <h3>How was this handled</h3>
+                            <p>
+                                I thought a lot about games which considered the
+                                most strategic in terms of economic decisions
+                                you made. I wanted the feeling of player's
+                                decisions being actually rewarded and punished
+                                for the correct reasons. There was no clear
+                                progression arc. Is this supposed to be level
+                                based like a TD? but that would mean I would
+                                have to shrink down on the progression time from
+                                level 1 to 4 in a very small time frame; And
+                                player will be required to do that over and over
+                                for each level. All this felt unnecessarily
+                                grindy. I wanted to eliminate the sense of
+                                stagnation the TD genre created as well as
+                                create a clear progression.
+                            </p>
+                            <p>
+                                I have always been a fan of Slay the Spire with
+                                how it feels rewarding and how good and
+                                <em>strategic</em> each decision feels, and the
+                                feeling of "Maybe if I only picked x.." it felt
+                                just what I was hoping for. A longer run time
+                                also implies I can slow down the progression for
+                                it to not feel rushed. So I decided to pivot
+                                from a TD genre to a dungeon based roguelike
+                                system with auto chess still existing.
+                            </p>
+
+                            <h3>Botched Implementation</h3>
+                            <p>
+                                In my previous iteration, I was aiming for a
+                                simple yet rewarding economy system. I had only
+                                a single currency - Gold. everything you did in
+                                terms of choice an strategy costed gold. This
+                                (mostly) worked for the old design and its
+                                simplicity. At first I implemented the roguelike
+                                progression without touching this part much. but
+                                soon I realised these systems were fighting each
+                                other - TD economics reward
+                                hoarding/compounding. Roguelike needs
+                                intentional spending and opportunity cost. If I
+                                reduced the economic source (or made everything
+                                cheaper), I also barred players from engaging in
+                                the shop and its randomness felt punishing which
+                                was not intended. If I made the currency
+                                abundant, any and all decision felt meaningless
+                                since all were equally rewarding.
+                            </p>
+
+                            <div class="pull-quote" style="font-style: italic">
+                                Same currency meant everything competes on
+                                efficiency, instead of strategic intent.
+                            </div>
+
+                            <h3>The Solution</h3>
+                            <p>
+                                I decided to introduce a second currency - Unit
+                                shards. The idea is that having 2 currencies
+                                makes it easier to control the flow of different
+                                independent systems that utilize them. Shards
+                                lived on the Auto chess layer while gold lived
+                                in the roguelike layer. To reflect this shop
+                                nodes were introduced and sold non unit related
+                                items to manipulate the field, empower your
+                                units or attack enemies directly.
+                            </p>
+                            <div class="solution-box">
+                                <ul>
+                                    <li>
+                                        Unit Market can be frequent without
+                                        undermining scarcity.
+                                    </li>
+                                    <li>
+                                        Shop Nodes feel impactful because gold
+                                        is separate and more controlled.
+                                    </li>
+                                    <li>
+                                        Players can stabilize their board
+                                        without sacrificing strategic purchasing
+                                        power.
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <h3>What else it affected</h3>
+                            <p>
+                                The Green Faction was designed around promoting
+                                economic hoarding and reward a more risky
+                                playstyle as the player would have to choose
+                                against hoarding for buffs or spending to fill
+                                out and strengthen their board. The expected
+                                playstyle was that players would rush a 2 tier
+                                synergy and then hoard till they cap on interest
+                                and spend the surplus on trying for a 4 tier
+                                synergy or on temp purchases as needed based on
+                                RNG. Players would always be promoted to be at
+                                the buff cap to get maximum offensive value. In
+                                older design, this simply translated to hoarding
+                                and it was rewarded. But with the split of
+                                concern and having a second currency now allows
+                                Green Faction players to spend freely on shop
+                                nodes without penalizing their board strength.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="gdd-section">
+                    <summary>03. Unit Design Showcase</summary>
+                    <div class="details-content">
+                        <style>
+                            .unit-section {
+                                margin-bottom: 3rem;
+                                padding-bottom: 3rem;
+                                border-bottom: 1px solid
+                                    rgba(255, 255, 255, 0.1);
+                            }
+                            .unit-section:last-child {
+                                border-bottom: none;
+                                margin-bottom: 0;
+                                padding-bottom: 0;
+                            }
+                            .unit-heading {
+                                font-family: var(--font-heading);
+                                font-size: 1.2rem;
+                                font-weight: 600;
+                                letter-spacing: 0.1em;
+                                text-transform: uppercase;
+                                margin: 0 0 0.4rem;
+                            }
+                            .unit-subheading {
+                                font-size: 12px;
+                                font-weight: 600;
+                                text-transform: uppercase;
+                                letter-spacing: 0.06em;
+                                color: var(--text-secondary);
+                                margin: 1.75rem 0 0.6rem;
+                                padding-top: 1.75rem;
+                                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                            }
+                            .unit-subheading:first-of-type {
+                                border-top: none;
+                                padding-top: 0.5rem;
+                            }
+                            .ability {
+                                background: rgba(255, 255, 255, 0.02);
+                                border-left: 1px solid rgba(255, 255, 255, 0.15);
+                                padding: 0.85rem 1.1rem;
+                                margin: 0.75rem 0;
+                            }
+                            .ability-name {
+                                font-size: 13px;
+                                font-weight: 600;
+                                margin: 0 0 0.4rem;
+                            }
+                            .ability-text {
+                                font-size: 14px;
+                                font-style: italic;
+                                margin: 0 0 0.5rem;
+                                line-height: 1.7;
+                            }
+                            .ability-comment {
+                                font-size: 13px;
+                                color: var(--text-secondary);
+                                margin: 0;
+                                line-height: 1.7;
+                            }
+                            .ability-comment::before {
+                                content: "↳ ";
+                                opacity: 0.4;
+                            }
+                            .unit-body {
+                                font-size: 15px;
+                                line-height: 1.8;
+                                color: var(--text-secondary);
+                                margin: 0 0 1rem;
+                            }
+                            .col-yellow {
+                                color: #f5c842;
+                            }
+                            .col-green {
+                                color: #7ac142;
+                            }
+                            .col-blue {
+                                color: #5b9cf6;
+                            }
+                        </style>
+
+                        <div class="unit-section">
+                            <h2 class="unit-heading">
+                                <span class="col-yellow">Yellow</span> Barbarian
+                            </h2>
+
+                            <p class="unit-subheading">The Fantasy</p>
+                            <p class="unit-body">
+                                The Yellow barbarian is a melee brawler that
+                                trades self survivability for strength. This
+                                unit is designed keeping in mind the volatility
+                                yellow faction bonus and the barbarian role
+                                fantasy. Early game it can be used as a
+                                sacrificial piece to get a stack of the 4 tier
+                                bonus of the yellow faction. late game when
+                                reinforced with a strong healer, it can turn
+                                tide of battle as a strong consistent damage
+                                dealer.
+                            </p>
+
+                            <p class="unit-subheading">Ability Overview</p>
+                            <div class="ability">
+                                <p class="ability-name">Normal Attacks</p>
+                                <p class="ability-text">
+                                    Deals 80%/85%/90%/95% ATK damage with
+                                    aggressive overhead strikes.
+                                </p>
+                                <p class="ability-comment">
+                                    They are quick slashes that are the main
+                                    source of its damage.
+                                </p>
+                            </div>
+                            <div class="ability">
+                                <p class="ability-name">Skill 1</p>
+                                <p class="ability-text">
+                                    Consumes 35% current HP and convert 40% of
+                                    it into bonus ATK. Gains 4%/6%/8%/10% damage
+                                    bonus (8%/12%/16%/20% when below 50% HP).
+                                    Lasts 8s. 12s CD.
+                                </p>
+                                <p class="ability-comment">
+                                    This is the core defining identity of this
+                                    unit and also the most trickiest part to
+                                    balance in terms of numbers. I always wanted
+                                    this unit to siphon its HP to ATK.
+                                    converting 1:1 proved to be too overpowered
+                                    so I had to settle for a 40% conversion
+                                    rate. and its still the highest DPS
+                                    barbarian according to my calculations and
+                                    assumptions.
+                                </p>
+                            </div>
+                            <div class="ability">
+                                <p class="ability-name">Skill 2</p>
+                                <p class="ability-text">
+                                    Instantly executes enemies below 10% HP when
+                                    attacking them except elites and bosses.
+                                </p>
+                                <p class="ability-comment">
+                                    This is a key ability that enables this unit
+                                    to get kills faster for the faction 4 tier
+                                    effect and kill the enemy before it kills
+                                    him.
+                                </p>
+                            </div>
+
+                            <p class="unit-subheading">Reasoning</p>
+                            <p class="unit-body">
+                                The units in my game have 2 shoes to fit - for
+                                this unit it was built around the yellow faction
+                                synergy as well as barbarian class synergy, both
+                                of which are extremely volatile on how they
+                                approach combat. This is why adding a self HP
+                                drain was the most crucial part of its identity.
+                                Even though it was a trouble to balance around.
+                                To compliment this, this unit boasts the highest
+                                HP pool in its class and lowest attack to offset
+                                the conversion/self buff. Attack speed is high
+                                to translate "volatility" as "impatience" or
+                                "restlessness." For calculations a lot of
+                                assumptions had to be made and real balancing
+                                can be achieved by extrapolating real-time
+                                combat data only.
+                            </p>
+                        </div>
+
+                        <div class="unit-section">
+                            <h2 class="unit-heading">
+                                <span class="col-blue">Blue</span> Knight
+                            </h2>
+
+                            <p class="unit-subheading">The Fantasy</p>
+                            <p class="unit-body">
+                                This one's design started with a story actually.
+                                Narratively, I was picturing him to be a child
+                                who was an aspiring magician but was forced to
+                                take up arms because his father wanted that for
+                                him. So now (as a hobbyist amateur magician) his
+                                skills are a reflection of that.
+                            </p>
+
+                            <p class="unit-subheading">Ability Overview</p>
+                            <div class="ability">
+                                <p class="ability-name">Normal Attacks</p>
+                                <p class="ability-text">
+                                    Deals 70%/85%/100%/115% ATK damage in a
+                                    forward cone, piercing through all enemies
+                                    in the area. When attacking enemies affected
+                                    by slow or polymorph debuffs, has
+                                    5%/6%/7%/8% chance to strike twice.
+                                </p>
+                                <p class="ability-comment">
+                                    The conical and piercing nature of this
+                                    attack ensures the debuffs are applied to
+                                    everyone, to make it easier to benefit from
+                                    the blue faction synergy.
+                                </p>
+                            </div>
+                            <div class="ability">
+                                <p class="ability-name">Skill 1</p>
+                                <p class="ability-text">
+                                    Every 3rd normal attack applies
+                                    -10%/20%/30%/40% attack speed slow and
+                                    -20%/30%/40%/50% movement speed slow to hit
+                                    enemies for 3s.
+                                </p>
+                                <p class="ability-comment">
+                                    The debuffs this unit applies is quite
+                                    potent so for it to not abuse the CD
+                                    reduction, I decided to use the hit count as
+                                    a counter. This limits double dipping with
+                                    its fellow blue faction but creates
+                                    interesting synergy with attack speed buffs.
+                                </p>
+                            </div>
+                            <div class="ability">
+                                <p class="ability-name">Skill 2</p>
+                                <p class="ability-text">
+                                    Each normal attack has 8%/10%/12%/15% chance
+                                    to polymorph one non-elite enemy into a
+                                    harmless bunny for 3/4/5/6 seconds.
+                                    Polymorphed enemies retain their current HP
+                                    but cannot act. 12s ICD per enemy.
+                                </p>
+                                <p class="ability-comment">
+                                    A bunny from the hat is the poster child for
+                                    magic tricks, so I had to include this, and
+                                    this felt like the best place.
+                                </p>
+                            </div>
+
+                            <p class="unit-subheading">Reasoning</p>
+                            <p class="unit-body">
+                                There are a lot of hints around his kit that is
+                                a nod to his hobby, like chance to double hit
+                                his attack or morph his foes to a bunny. Sadly
+                                due to lacking proficiency, he cannot maintain
+                                or do it consistently. Morphing enemy and
+                                slowing their attack and movement speed also
+                                helps in mitigating some damage, this helps
+                                compensate the fact that he's the only Knight
+                                who doesn't have a shield.
+                            </p>
+                        </div>
+
+                        <div class="unit-section">
+                            <h2 class="unit-heading">
+                                <span class="col-green">Green</span> Mage
+                            </h2>
+
+                            <p class="unit-subheading">The Fantasy</p>
+                            <p class="unit-body">
+                                This Started as an interesting design challenge.
+                                What I ended up with could be described almost
+                                as a "rich patron/benefactor." You start up with
+                                a choice to <em>invest</em> into him pre match
+                                which aligns with the economic fantasy of green
+                                faction perfectly.
+                            </p>
+
+                            <p class="unit-subheading">Ability Overview</p>
+                            <div class="ability">
+                                <p class="ability-name">Normal Attacks</p>
+                                <p class="ability-text">
+                                    Throws forward a projectile which deals
+                                    90%/100%/110%/120% ATK damage. Each time
+                                    this ability deals damage, gain 12 fortune.
+                                </p>
+                                <p class="ability-comment">
+                                    This is the primary way for the unit to gain
+                                    fortune.
+                                </p>
+                            </div>
+                            <div class="ability">
+                                <p class="ability-name">Skill 1</p>
+                                <p class="ability-text">
+                                    Fortune is a combat resource with a maximum
+                                    capacity of 100 points. Green Mage generates
+                                    2 Fortune per second for each ally within
+                                    his 4-tile aura radius. Players may
+                                    pre-charge Fortune before battle by spending
+                                    8 unit shards per 10 Fortune. Green Mage
+                                    expends 10 Fortune per wounded ally within
+                                    his aura to heal them for 100/160/210/250
+                                    multiplied by current Fortune percentage.
+                                    Only triggers when at least one ally is
+                                    below maximum health, once every 3s.
+                                </p>
+                                <p class="ability-comment">
+                                    This is the core defining ability for this
+                                    unit. Fortune is supposed to be a rather
+                                    weak aoe sustain which heals enough to
+                                    support a fight but if fight drags on for
+                                    longer, it alone wouldn't be enough. This
+                                    ability combines resource generation and
+                                    investment fantasy.
+                                </p>
+                            </div>
+                            <div class="ability">
+                                <p class="ability-name">Skill 2</p>
+                                <p class="ability-text">
+                                    On landing critical hits, generate 5
+                                    additional fortune with a 50% chance to
+                                    generate unit shards equal to this unit's
+                                    current level + 1/3/5/7.
+                                </p>
+                                <p class="ability-comment">
+                                    This rounds up the kit. this is the return
+                                    player receives for their investment.
+                                </p>
+                            </div>
+
+                            <p class="unit-subheading">Reasoning</p>
+                            <p class="unit-body">
+                                His fortune being around him pushes him towards
+                                a mid-field anchor which is quite different from
+                                what other mages want. Mage class bonus
+                                (distance scaling) creates natural tension: stay
+                                far for damage OR move central for Fortune
+                                efficiency.
+                            </p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="gdd-section">
+                    <summary>04. Item Design</summary>
+                    <div class="details-content">
+                        <style>
+                            .item-subheading {
+                                font-size: 12px;
+                                font-weight: 600;
+                                text-transform: uppercase;
+                                letter-spacing: 0.06em;
+                                color: var(--text-secondary);
+                                margin: 1.75rem 0 0.6rem;
+                                padding-top: 1.75rem;
+                                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                            }
+                            .item-subheading:first-of-type {
+                                border-top: none;
+                                padding-top: 0;
+                                margin-top: 0;
+                            }
+                            .item-body {
+                                font-size: 15px;
+                                line-height: 1.8;
+                                color: var(--text-secondary);
+                                margin: 0 0 1rem;
+                            }
+                            .item-type-grid {
+                                display: grid;
+                                grid-template-columns: 1fr 1fr;
+                                gap: 1rem;
+                                margin: 1rem 0 1.5rem;
+                            }
+                            .item-type-card {
+                                border-left: 1px solid rgba(255, 255, 255, 0.15);
+                                background: rgba(255, 255, 255, 0.02);
+                                padding: 0.85rem 1.1rem;
+                            }
+                            .item-type-card h4 {
+                                font-size: 13px;
+                                font-weight: 600;
+                                text-transform: uppercase;
+                                letter-spacing: 0.06em;
+                                margin: 0 0 0.4rem;
+                            }
+                            .item-type-card p {
+                                font-size: 13px;
+                                color: var(--text-secondary);
+                                line-height: 1.7;
+                                margin: 0;
+                            }
+                            .item-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 13px;
+                                margin: 1rem 0;
+                            }
+                            .item-table th {
+                                text-align: left;
+                                font-size: 11px;
+                                text-transform: uppercase;
+                                letter-spacing: 0.06em;
+                                color: var(--text-secondary);
+                                padding: 0 0.75rem 0.6rem;
+                                border-bottom: 1px solid
+                                    rgba(255, 255, 255, 0.1);
+                                font-weight: 600;
+                            }
+                            .item-table td {
+                                padding: 0.75rem;
+                                border-bottom: 1px solid
+                                    rgba(255, 255, 255, 0.06);
+                                color: var(--text-secondary);
+                                vertical-align: top;
+                                line-height: 1.6;
+                            }
+                            .item-table tr:last-child td {
+                                border-bottom: none;
+                            }
+                            .item-table td:first-child {
+                                color: var(--text-primary);
+                                font-weight: 500;
+                                white-space: nowrap;
+                            }
+                            .rarity-common {
+                                color: #aaa;
+                            }
+                            .rarity-rare {
+                                color: #5b9cf6;
+                            }
+                            .rarity-epic {
+                                color: #b07ef5;
+                            }
+                            .rarity-legendary {
+                                color: #f5a623;
+                            }
+                        </style>
+
+                        <p class="item-subheading">Item System Overview</p>
+                        <p class="item-body">
+                            Items exist in 2 forms: Gears and Scrolls (they're
+                            equivalent to more customised version of Relics and
+                            Potions in STS). Both of them exist across 4
+                            rarities and can be purchased from Engineering
+                            Workshops (a type of shop node).
+                        </p>
+
+                        <div class="item-type-grid">
+                            <div class="item-type-card">
+                                <h4>Scrolls</h4>
+                                <p>
+                                    Carried in the Scroll hotbar and can be
+                                    interacted with directly during battle to
+                                    aid the team in various ways. They act as
+                                    duct tape — emergency support that rewards
+                                    foresight.
+                                </p>
+                            </div>
+                            <div class="item-type-card">
+                                <h4>Gears</h4>
+                                <p>
+                                    Equipped on units themselves, providing
+                                    passive unit-specific buffs. Designed around
+                                    limited gear slots — they give units their
+                                    identity and strengthen their role.
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="item-body">
+                            The purpose of its addition was to give player more
+                            choices and variance in gameplay making each run
+                            different from last. Without this layer, game
+                            doesn't work as a "roguelike." Balance numbers are
+                            targets, not final — real tuning needs a playable
+                            build and actual combat data, not spreadsheet
+                            theory.
+                        </p>
+
+                        <p class="item-subheading">Examples</p>
+                        <table class="item-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Rarity</th>
+                                    <th>Cost</th>
+                                    <th>Target</th>
+                                    <th>Range</th>
+                                    <th>Effect</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ignore Thy Nature</td>
+                                    <td>
+                                        <span class="rarity-rare">Rare</span>
+                                    </td>
+                                    <td>35</td>
+                                    <td>Ally</td>
+                                    <td>Single Target</td>
+                                    <td>
+                                        Target unit immediately triggers their
+                                        second ability once, ignoring activation
+                                        conditions.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>The Culling</td>
+                                    <td>
+                                        <span class="rarity-legendary"
+                                            >Legendary</span
+                                        >
+                                    </td>
+                                    <td>100</td>
+                                    <td>Everyone</td>
+                                    <td>Battlefield</td>
+                                    <td>
+                                        Creates an execution zone across the
+                                        entire battlefield for 3 seconds. All
+                                        units (allied and enemy) that are below
+                                        20% of their maximum health are
+                                        instantly eliminated.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>What Doesn't Kill Me</td>
+                                    <td>
+                                        <span class="rarity-common"
+                                            >Common</span
+                                        >
+                                    </td>
+                                    <td>15</td>
+                                    <td>Ally</td>
+                                    <td>Single Row</td>
+                                    <td>
+                                        All allied units in the targeted row
+                                        gain 1500 shield for 15 seconds.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>The Wither</td>
+                                    <td>
+                                        <span class="rarity-epic">Epic</span>
+                                    </td>
+                                    <td>65</td>
+                                    <td>Enemy</td>
+                                    <td>Medium AoE</td>
+                                    <td>
+                                        Deals 50 damage to all enemies in the
+                                        area and applies poison for 14 seconds,
+                                        dealing damage equal to 2% of their
+                                        missing health per second. Creates a
+                                        toxic cloud at the targeted location for
+                                        14 seconds that applies the same poison
+                                        effect to enemies who enter. Enemies
+                                        that die while poisoned leave behind a
+                                        toxic cloud at their death location for
+                                        14 seconds.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="gdd-section">
+                    <summary>05. Scope Management</summary>
+                    <div class="details-content">
+                        <style>
+                            .scope-body {
+                                font-size: 15px;
+                                line-height: 1.8;
+                                color: var(--text-secondary);
+                                margin: 0 0 1rem;
+                            }
+                            .pull-quote {
+                                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                                border-bottom: 1px solid
+                                    rgba(255, 255, 255, 0.1);
+                                padding: 1rem 0;
+                                margin: 1.5rem 0;
+                                font-size: 15px;
+                                font-weight: 600;
+                                line-height: 1.6;
+                            }
+                        </style>
+
+                        <p class="scope-body">
+                            I built the framework first, then validated it with
+                            content. The faction/class bonus system needed to
+                            work before designing all 16 units — no point making
+                            a bunch of units if the synergy mechanics are
+                            broken. So I designed 8 units (Barbarians and
+                            Knights) to prove the patterns work, then moved on
+                            to economy and progression systems.
+                        </p>
+                        <p class="scope-body">
+                            The dual-currency split and shop progression are
+                            fully spec'd because that was the hardest design
+                            problem. Everything else follows once that's solved.
+                        </p>
+
+                        <div class="pull-quote">
+                            Gear system is specified but content design pending
+                            unit roster completion. Enemy design is on hold
+                            until the unit roster is more complete — you need to
+                            know what players can do before designing what
+                            fights them.
+                        </div>
+
+                        <p class="scope-body">
+                            <strong>Next up:</strong> finish Rangers and Mages
+                            to complete the 4×4 matrix, then enemy design, then
+                            playtest-driven iteration.
+                        </p>
+                    </div>
+                </details>
+            </div>
+        </main>
+
+        <div class="section-wrap">
+            <div class="section-inner">
+                <div class="project-nav">
+                    <a
+                        href="../../projects/turbo/index.html"
+                        class="btn-secondary"
+                        >&larr; Prev: Turbo</a
+                    >
+                    <a
+                        href="../../projects/dots/index.html"
+                        class="btn-secondary"
+                        >Next: Dots &rarr;</a
+                    >
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-copy">
+                <span>Debasish Padhiary</span><br />&copy; 2025 &middot; All
+                rights reserved
+            </div>
+            <nav class="footer-links">
+                <a href="../../index.html" class="footer-link">Home</a>
+                <a href="../../work.html" class="footer-link">Work</a>
+            </nav>
+        </footer>
+
+        <script src="../../js/nav-component.js"></script>
+        <script src="../../js/cursor.js"></script>
+        <script src="../../js/nav.js"></script>
+        <script src="../../js/scramble.js"></script>
+        <script src="../../js/effects.js"></script>
+    </body>
+</html>
